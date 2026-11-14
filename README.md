@@ -20,9 +20,14 @@ pip install -r requirements.txt
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 python manage.py makemigrations
 python manage.py migrate
-python manage.py createsuperuser
+python manage.py seed_data      # Seeds demo users, departments, inventory, and customers
 python manage.py runserver
 ```
+
+### Pre-configured Demo Accounts:
+- **Admin**: `username: admin` | `password: admin123` (Full read, write, update, delete)
+- **Manager**: `username: manager` | `password: manager123` (Read, write, update)
+- **Staff**: `username: staff` | `password: staff123` (Read-only)
 
 The backend uses SQLite by default, so PostgreSQL and `psql` are not needed to get started. Visit `http://127.0.0.1:8000/admin/` to create users and manage data.
 
